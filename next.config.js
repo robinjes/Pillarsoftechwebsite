@@ -18,8 +18,14 @@ if (supabaseUrl) {
   }
 }
 
+// Private draft previews are written as `page.dev.tsx`. Only `next dev` treats
+// that extension as a route, so a production build (including hosted preview
+// deployments) contains no route, server code, or assets for a draft.
+const developmentOnlyPageExtensions = process.env.NODE_ENV === 'development' ? ['dev.tsx'] : []
+
 const nextConfig = {
   poweredByHeader: false,
+  pageExtensions: [...developmentOnlyPageExtensions, 'tsx', 'ts', 'jsx', 'js'],
   transpilePackages: ['playcaptcha'],
   async redirects() {
     return [
