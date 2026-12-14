@@ -29,6 +29,7 @@ import {
 } from '@/lib/content-contracts'
 import { decodeContactCursor, encodeContactCursor } from '@/lib/contact-pagination'
 import { getPublicEventSnapshot, toPublicEvent } from '@/lib/event-snapshot'
+import { miltonEventRecords } from '@/data/milton-events'
 import { createSupabasePublicClient } from '@/lib/supabase/public'
 import { createSupabaseServiceRoleClient } from '@/lib/supabase/service'
 
@@ -295,7 +296,13 @@ export async function listPublicEvents(branch?: BranchCode): Promise<PublicEvent
   if (error) {
     return checkedInEventFallback(branch)
   }
-  return asRows(data).map(publicEventFromRow)
+  const liveEvents = asRows(data).map(publicEventFromRow)
+  // These events are published from the repository. Prefer a live record if one is available.
+  const miltonEvents = miltonEventRecords
+    .filter((event) => (!branch || event.branch === branch) && !liveEvents.some((live) => live.id === event.id || live.slug === event.slug))
+    .map(toPublicEvent)
+    .filter((event): event is PublicEvent => event !== null)
+  return [...liveEvents, ...miltonEvents]
 }
 
 export async function getPublicEvent(eventId: string): Promise<PublicEvent | null> {

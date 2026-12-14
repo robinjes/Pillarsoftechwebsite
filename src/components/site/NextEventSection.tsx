@@ -12,6 +12,27 @@ import { publicEventLocation } from '@/lib/career-panel-details'
 function detail(value: string | undefined): string {
   return value?.trim() || 'Details coming soon'
 }
+
+export function MoreEventsSection({ events }: { events: PublicEvent[] }) {
+  return (
+    <section className="border-y border-[var(--ink)]/20 py-8" aria-labelledby="more-events-heading">
+      <PageShell>
+        <h2 id="more-events-heading" className="font-display text-2xl text-[var(--midnight)]">More upcoming events</h2>
+        <ul className="mt-4 grid gap-6 sm:grid-cols-2">
+          {events.map((event) => (
+            <li key={event.id}>
+              <Link className="text-link focus-ring" href={publicEventPath(event)}>
+                {event.title} <ArrowRight aria-hidden="true" />
+              </Link>
+              <p className="mt-1 text-sm">{event.startLabel} · {event.location}</p>
+            </li>
+          ))}
+        </ul>
+      </PageShell>
+    </section>
+  )
+}
+
 export default function NextEventSection({ event }: { event: PublicEvent | null }) {
   if (!event) {
     return (
@@ -65,10 +86,10 @@ export default function NextEventSection({ event }: { event: PublicEvent | null 
             <div className="mb-5">
               {['career-panel-granada', 'wildcat-tank-pt-2'].includes(event.id) ? (
                 <EventLumaCheckout event={event} />
-              ) : isCurrent && event.participantRegistrationState === 'open' ? (
-                <Link href={`/register/${event.slug || event.id}`} className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-[var(--midnight)] px-6 py-4 text-lg font-bold text-[var(--cream)] hover:bg-[var(--cobalt)] focus-ring">Register for Event</Link>
               ) : isCurrent && event.registrationLink ? (
                 <a href={event.registrationLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-[var(--midnight)] px-6 py-4 text-lg font-bold text-[var(--cream)] hover:bg-[var(--cobalt)] focus-ring">Register for Event</a>
+              ) : isCurrent && event.participantRegistrationState === 'open' ? (
+                <Link href={`/register/${event.slug || event.id}`} className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-[var(--midnight)] px-6 py-4 text-lg font-bold text-[var(--cream)] hover:bg-[var(--cobalt)] focus-ring">Register for Event</Link>
               ) : isCurrent && event.registrationNote ? (
                 <p className="text-sm leading-6">{event.registrationNote}</p>
               ) : null}

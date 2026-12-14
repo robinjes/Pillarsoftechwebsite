@@ -1,4 +1,5 @@
 import rawEvents from '@/data/events.json'
+import { miltonEventRecords } from '@/data/milton-events'
 import {
   eventRecordSchema,
   type EventRecord,
@@ -124,9 +125,10 @@ export function legacyEventToRecord(input: LegacyEvent): EventRecord | null {
 
 export function getEventSnapshotRecords(): EventRecord[] {
   if (!Array.isArray(rawEvents)) return []
-  return rawEvents
+  const legacyRecords = rawEvents
     .map((event) => legacyEventToRecord(event as LegacyEvent))
     .filter((event): event is EventRecord => Boolean(event))
+  return [...miltonEventRecords, ...legacyRecords]
 }
 
 export function toPublicEvent(event: EventRecord): PublicEvent | null {

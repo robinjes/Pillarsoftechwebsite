@@ -325,7 +325,7 @@ export default function EventPage() {
             </div>
             <div className="mt-9 flex flex-wrap gap-2 text-sm font-semibold">
               <span className="border border-[var(--sky)] px-3 py-2">{statusLabel(event)}</span>
-              {isCurrent && !event.registrationLink && event.registrationNote ? <span className="border border-[var(--cream)]/60 px-3 py-2">{event.registrationNote}</span> : null}
+              {isCurrent && !event.registrationLink && participant.canRegister && event.registrationNote ? <span className="border border-[var(--cream)]/60 px-3 py-2">{event.registrationNote}</span> : null}
             </div>
           </div>
 
@@ -367,6 +367,8 @@ export default function EventPage() {
                 <EventLumaCheckout event={event} />
               ) : isCurrent && event.registrationLink ? (
                 <a href={event.registrationLink} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center rounded-full bg-[var(--midnight)] px-6 py-4 text-lg font-bold text-[var(--cream)] hover:bg-[var(--cobalt)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cobalt)]">Register for Event</a>
+              ) : isCurrent && event.registrationNote && !participant.canRegister ? (
+                <p className="inline-flex border border-[var(--ink)] px-3 py-2 text-sm font-bold">{event.registrationNote}</p>
               ) : participant.canRegister ? (
                 <Link href={registrationHref} className="flex min-h-14 items-center justify-center rounded-full bg-[var(--midnight)] px-6 py-4 text-lg font-bold text-[var(--cream)] hover:bg-[var(--cobalt)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cobalt)]">Register for Event</Link>
               ) : (

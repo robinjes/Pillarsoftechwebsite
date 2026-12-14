@@ -1,10 +1,11 @@
 import type { PublicEvent, PublicImpactMetric } from '@/lib/content-contracts'
+import { miltonDriveRecord, miltonWorkshopRecord } from '@/data/milton-events'
 import { listPublicEvents, listPublicImpact } from '@/lib/content-repository'
 import { selectNextEvent } from '@/lib/next-event'
 import TimelapseHero from '@/components/site/TimelapseHero'
 import TrustStrip from '@/components/site/TrustStrip'
 import FamiliesIntro from '@/components/site/FamiliesIntro'
-import NextEventSection from '@/components/site/NextEventSection'
+import NextEventSection, { MoreEventsSection } from '@/components/site/NextEventSection'
 import EventProof from '@/components/site/EventProof'
 import MissionSection from '@/components/site/MissionSection'
 import ImpactSection from '@/components/site/ImpactSection'
@@ -23,7 +24,14 @@ export default async function Home() {
     listPublicEvents().catch(() => [] as PublicEvent[]),
     listPublicImpact().catch(() => [] as PublicImpactMetric[]),
   ])
-  const nextEvent = selectNextEvent(events)
+  const now = Date.now()
+  const nextEvent = selectNextEvent(events, now)
+  const moreEvents = events.filter((event) => {
+    if (event.id === nextEvent?.id || !['upcoming', 'ongoing'].includes(event.status)) return false
+    if (event.id === miltonWorkshopRecord.id) return selectNextEvent([event], now) !== null
+    // Keep the drive featured through its final calendar day in Milton.
+    return event.id === miltonDriveRecord.id && now < Date.parse('2026-12-24T00:00:00-05:00')
+  })
 
   return (
     <main className="home-page">
@@ -31,6 +39,7 @@ export default async function Home() {
       <TrustStrip />
       <FamiliesIntro />
       <NextEventSection event={nextEvent} />
+      {moreEvents.length > 0 ? <MoreEventsSection events={moreEvents} /> : null}
       <EventProof />
       <MissionSection />
       <ImpactSection metrics={impactMetrics} />

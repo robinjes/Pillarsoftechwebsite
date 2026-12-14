@@ -77,7 +77,9 @@ describe('Task 6 authoritative branches and publication gate', () => {
 
     const snapshot = getEventSnapshotRecords()
     expect(snapshot.length).toBeGreaterThan(0)
-    expect(snapshot.every((event) => event.branch === 'ca')).toBe(true)
+    expect(snapshot.filter((event) => event.branch === 'ga').map((event) => event.id)).toEqual([
+      'milton-christmas-maker-kit-workshop', 'milton-stem-toy-drive',
+    ])
     const localEvents = JSON.parse(read('src/data/events.json')) as Array<{ branch?: string }>
     expect(localEvents.length).toBeGreaterThan(0)
     expect(localEvents.every((event) => event.branch === 'ca')).toBe(true)
@@ -185,7 +187,10 @@ describe('Task 6 gated public metadata and discovery', () => {
     query.order.mockResolvedValue({ data: [], error: null })
     publicClientMock.mockReturnValue({ from: vi.fn(() => query) })
 
-    await expect(listPublicEvents('ga')).resolves.toEqual([])
+    await expect(listPublicEvents('ga')).resolves.toMatchObject([
+      { id: 'milton-christmas-maker-kit-workshop', branch: 'ga' },
+      { id: 'milton-stem-toy-drive', branch: 'ga', registrationNote: 'No RSVP needed' },
+    ])
     expect(query.select).toHaveBeenCalledWith(expect.stringContaining('publication_state'))
     expect(calls).toContainEqual(['branch', 'ga'])
     expect(calls).toContainEqual(['publication_state', 'published'])
@@ -216,7 +221,7 @@ describe('Task 6 gated public metadata and discovery', () => {
       error: null,
     })
     const configuredDatabase = await listPublicEvents()
-    expect(configuredDatabase).toHaveLength(1)
+    expect(configuredDatabase).toHaveLength(3)
     expect(configuredDatabase[0]).toMatchObject({ id: 'career-panel-granada', volunteerRegistrationState: 'closed' })
     expect(configuredDatabase.some((event) => event.id === 'stem-into-the-night-2026')).toBe(false)
 
