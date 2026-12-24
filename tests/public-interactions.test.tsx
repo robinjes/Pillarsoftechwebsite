@@ -27,9 +27,16 @@ vi.mock('next/image', () => ({
   ),
 }))
 
+vi.mock('@/lib/content-repository', () => ({
+  listPublicEvents: vi.fn().mockResolvedValue([]),
+  listPublicImpact: vi.fn(),
+}))
+
+import Home from '@/app/page'
 import Navbar from '@/components/Navbar'
-import ImpactSection from '@/components/site/ImpactSection'
 import TimelapseHero from '@/components/site/TimelapseHero'
+import { previewImpactSnapshot } from '@/data/impact-snapshot'
+import { listPublicImpact } from '@/lib/content-repository'
 
 const originalMatchMedia = window.matchMedia
 
@@ -281,26 +288,28 @@ describe('Navbar rendered behavior', () => {
   })
 })
 
-describe('ImpactSection rendered behavior', () => {
-  it('renders each approved metric without an expandable methodology panel', () => {
-    render(
-      <ImpactSection
-        metrics={[{
-          key: 'students_reached',
-          value: 1000,
-          unit: '+',
-          publicLabel: 'Students reached',
-          asOf: '2026-08-18',
-          sourceUrl: 'https://www.pillarsoftech.org/about',
-          methodologyNote: 'Count is based on the published program record.',
-          displayOrder: 1,
-        }]}
-      />,
-    )
+describe('Homepage impact metrics', () => {
+  afterEach(() => {
+    cleanup()
+    Object.defineProperty(window, 'matchMedia', { configurable: true, value: originalMatchMedia })
+  })
 
-    expect(screen.getByText('1,000+')).toBeInTheDocument()
+  it('shows the maintained student and volunteer counts when storage has older values', async () => {
+    setMotionPreference(true)
+    vi.mocked(listPublicImpact).mockResolvedValue(previewImpactSnapshot.map((metric) => {
+      if (metric.key === 'students_reached') return { ...metric, value: 1000 }
+      if (metric.key === 'volunteer_hours') return { ...metric, value: 100, unit: '+' }
+      return metric
+    }))
+    render(await Home())
+
+    expect(screen.getByText('2,000+')).toBeInTheDocument()
+    expect(screen.getByText('200')).toBeInTheDocument()
+    expect(screen.queryByText('1,000+')).not.toBeInTheDocument()
+    expect(screen.queryByText('100+')).not.toBeInTheDocument()
     expect(screen.getAllByText('Students reached')).toHaveLength(1)
-    expect(screen.getByText('As of 2026-08-18')).toBeInTheDocument()
+    expect(screen.getByText('Volunteer hours')).toBeInTheDocument()
+    expect(screen.getAllByText('As of 2026-12-23')).toHaveLength(2)
     expect(screen.queryByText('How We Count Impact')).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'View Source' })).not.toBeInTheDocument()
   })

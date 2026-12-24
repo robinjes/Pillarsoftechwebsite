@@ -1,4 +1,5 @@
 import type { PublicEvent, PublicImpactMetric } from '@/lib/content-contracts'
+import { previewImpactSnapshot } from '@/data/impact-snapshot'
 import { miltonDriveRecord, miltonWorkshopRecord } from '@/data/milton-events'
 import { listPublicEvents, listPublicImpact } from '@/lib/content-repository'
 import { selectNextEvent } from '@/lib/next-event'
@@ -16,14 +17,20 @@ import ContactCta from '@/components/site/ContactCta'
 // Evaluate the schedule on each request rather than freezing it at build time.
 export const dynamic = 'force-dynamic'
 
+// These two homepage figures are maintained in src/data/impact-snapshot.ts.
+const homepageImpactOverrides = previewImpactSnapshot.filter(
+  ({ key }) => key === 'students_reached' || key === 'volunteer_hours',
+)
+
 export default async function Home() {
-  // The repository owns its safe checked-in fallback when Supabase is missing
-  // or unavailable. Catching here keeps the family homepage useful even when
-  // both the live read and its fallback are temporarily unavailable.
-  const [events, impactMetrics] = await Promise.all([
+  const [events, storedImpactMetrics] = await Promise.all([
     listPublicEvents().catch(() => [] as PublicEvent[]),
     listPublicImpact().catch(() => [] as PublicImpactMetric[]),
   ])
+  const impactMetrics = [
+    ...storedImpactMetrics.filter(({ key }) => !homepageImpactOverrides.some((metric) => metric.key === key)),
+    ...homepageImpactOverrides,
+  ].sort((first, second) => first.displayOrder - second.displayOrder)
   const now = Date.now()
   const nextEvent = selectNextEvent(events, now)
   const moreEvents = events.filter((event) => {

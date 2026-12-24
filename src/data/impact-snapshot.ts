@@ -1,19 +1,18 @@
 import { publicImpactMetricSchema, type PublicImpactMetric } from '@/lib/content-contracts'
 
 /**
- * A dated preview snapshot keeps the public homepage useful while Supabase is
- * not configured locally. These are source-backed claims, not a replacement
- * for the approved rows in Supabase; the repository always prefers those rows.
+ * The homepage takes its student and volunteer figures from this file.
+ * The repository also uses this snapshot when approved Supabase rows are unavailable.
  */
 const previewImpactMetrics = [
   {
     key: 'students_reached',
-    value: 1_000,
+    value: 2_000,
     unit: '+',
     publicLabel: 'Students reached',
-    asOf: '2026-08-18',
+    asOf: '2026-12-23',
     sourceUrl: 'https://www.pillarsoftech.org/',
-    methodologyNote: 'The official homepage reports 1,000+ students reached, while the About page also frames 1,000+ as a 2026 goal. Neither page documents whether the count represents unique students, so leadership confirmation remains required before production.',
+    methodologyNote: 'Figure supplied for the December 2026 homepage update. It is unspecified whether the count represents unique students.',
     displayOrder: 1,
   },
   {
@@ -28,12 +27,12 @@ const previewImpactMetrics = [
   },
   {
     key: 'volunteer_hours',
-    value: 100,
-    unit: '+',
+    value: 200,
+    unit: '',
     publicLabel: 'Volunteer hours',
-    asOf: '2026-08-18',
-    sourceUrl: 'https://www.pillarsoftech.org/about',
-    methodologyNote: 'The current About page reports 100+ volunteer hours. The underlying attendance and hour-calculation method remains for leadership confirmation.',
+    asOf: '2026-12-23',
+    sourceUrl: 'https://www.pillarsoftech.org/',
+    methodologyNote: 'Figure supplied for the December 2026 homepage update. The hour-calculation method is unspecified.',
     displayOrder: 3,
   },
 ] satisfies PublicImpactMetric[]
