@@ -23,6 +23,7 @@ const publicStaticRoutes = [
   '/about',
   '/team',
   '/events',
+  '/georgia',
   '/volunteer',
   '/fundraiser',
   '/fundraiser/learn-more',

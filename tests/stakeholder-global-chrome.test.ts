@@ -15,11 +15,14 @@ describe('stakeholder global chrome contract', () => {
     expect(labels).toEqual(['For Families', 'Events', 'Our Work', 'Volunteer', 'Support', 'Contact'])
   })
 
-  it('uses the larger compact desktop logo width', () => {
+  it('uses the same white slogan logo in navigation and the footer', () => {
     const brandMark = read('src/components/site/BrandMark.tsx')
+    const navbar = read('src/components/Navbar.tsx')
 
-    expect(brandMark).toContain('width={compact ? 300 : 280}')
-    expect(brandMark).toContain("className={compact ? 'h-[39.286px] w-[220px] object-contain sm:h-[53.571px] sm:w-[300px]' : 'h-auto w-auto object-contain'}")
+    expect(brandMark).toContain('src="/images/home/PoT%20Logo%20With%20Slogan%20White.png"')
+    expect(navbar).toContain('<BrandMark priority />')
+    expect(navbar).toContain('<BrandMark />')
+    expect(read('src/components/Footer.tsx')).toContain('<BrandMark />')
   })
 
   it('makes desktop navigation links visible outlined pills', () => {

@@ -12,7 +12,6 @@ const eventDetailPage = readSource('app/events/[id]/page.tsx')
 const volunteerPage = readSource('app/volunteer/page.tsx')
 const familiesIntro = readSource('components/site/FamiliesIntro.tsx')
 const globals = readSource('app/globals.css')
-const brandMark = readSource('components/site/BrandMark.tsx')
 const team = readSource('components/Team.tsx')
 const contactRoute = readSource('app/contact/page.tsx')
 const contact = readSource('components/Contact.tsx')
@@ -49,7 +48,6 @@ describe('stakeholder interaction polish', () => {
     expect(globals).toContain('padding-top: 10.25rem')
     expect(globals).toContain('.event-title {')
     expect(globals).toContain('margin: 1rem 0 1.25rem')
-    expect(brandMark).toContain('w-[220px] object-contain sm:h-[53.571px] sm:w-[300px]')
   })
 
   it('keeps current status branches and exact event action destinations', () => {

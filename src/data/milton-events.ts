@@ -73,4 +73,49 @@ export const miltonDriveRecord = {
   publicationState: 'published',
 } satisfies EventRecord
 
-export const miltonEventRecords: readonly EventRecord[] = [miltonWorkshopRecord, miltonDriveRecord]
+const workshopGallery = [
+  '/images/events/milton/workshop-01.webp',
+  '/images/events/milton/workshop-02.webp',
+  '/images/events/milton/workshop-03.webp',
+  '/images/events/milton/workshop-04.webp',
+  '/images/events/milton/workshop-05.webp',
+]
+
+const workshopGalleryAlts = [
+  'Families seen from behind at a long table, facing a screen that shows an Arduino board and an LCD.',
+  'A volunteer leans over a table of Arduino parts to help two children, who are seen from behind.',
+  'A volunteer holds wires over an Arduino board while two children, seen from behind, follow along.',
+  'A volunteer unpacks a parts box at a table where two participants are working. Their faces are blurred.',
+  'Volunteers set up beside families and participants at two tables. Two participants’ faces are blurred.',
+]
+
+// Mirror the published recaps for environments without the live event records.
+export const miltonEventRecords: readonly EventRecord[] = [
+  {
+    ...miltonWorkshopRecord,
+    summary: 'Our first event in Georgia. Kids and parents worked with Arduino parts alongside student volunteers at Milton Branch Library.',
+    description: [
+      'On December 21, families joined us at Milton Branch Library for the first Pillars of Tech Georgia event.',
+      'Kids and parents sat down together with Arduino boards, wires, and small electronic parts, and student volunteers helped them at the tables.',
+      'We planned the workshop around a small LCD screen. Each character on it is a grid of dots, five across and eight down, and the code decides which dots light up. That’s enough to draw a snowman.',
+      FULTON_ROOM_DISCLAIMER,
+    ].join('\n\n'),
+    status: 'completed',
+    media: {
+      image: workshopGallery[0],
+      imageAlt: workshopGalleryAlts[0],
+      gallery: workshopGallery,
+      galleryAlts: workshopGalleryAlts,
+    },
+  },
+  {
+    ...miltonDriveRecord,
+    summary: 'A collection of new STEM toys and sealed maker kits for Foster Care Support Foundation.',
+    description: [
+      'From December 21 to 23, Pillars of Tech Georgia had a collection bin at Milton Branch Library for new STEM toys and sealed maker kits, to benefit Foster Care Support Foundation.',
+      'Donations are now closed.',
+      FULTON_ROOM_DISCLAIMER,
+    ].join('\n\n'),
+    status: 'completed',
+  },
+]

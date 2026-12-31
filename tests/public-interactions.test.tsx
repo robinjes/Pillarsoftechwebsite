@@ -304,7 +304,7 @@ describe('Homepage impact metrics', () => {
     render(await Home())
 
     expect(screen.getByText('2,000+')).toBeInTheDocument()
-    expect(screen.getByText('200')).toBeInTheDocument()
+    expect(screen.getByText('200+')).toBeInTheDocument()
     expect(screen.queryByText('1,000+')).not.toBeInTheDocument()
     expect(screen.queryByText('100+')).not.toBeInTheDocument()
     expect(screen.getAllByText('Students reached')).toHaveLength(1)

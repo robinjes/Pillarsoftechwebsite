@@ -154,7 +154,7 @@ export default function Navbar() {
   return (
     <header className={`site-header public-navbar ${headerMode}`}>
       <div className="shell site-header__inner">
-        <BrandMark compact />
+        <BrandMark priority />
 
         <nav className="site-nav" aria-label="Primary navigation">
           {primaryLinks.map((item) => item.links ? (
@@ -184,9 +184,9 @@ export default function Navbar() {
         <div className="mobile-navigation" role="presentation">
           <button type="button" tabIndex={-1} aria-hidden="true" className="absolute inset-0 h-full w-full border-0 bg-transparent" onClick={closeMenu} />
           <div id="mobile-navigation" className="mobile-navigation__dialog" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-            <div className="flex items-center justify-between border-b border-white/20 pb-5">
-              <BrandMark compact />
-              <button ref={closeButtonRef} type="button" className="button button--glass focus-ring min-h-11 min-w-11 p-0" onClick={closeMenu} aria-label="Close navigation menu">
+            <div className="flex items-center justify-between gap-3 border-b border-white/20 pb-5">
+              <BrandMark />
+              <button ref={closeButtonRef} type="button" className="button button--glass focus-ring min-h-11 min-w-11 shrink-0 p-0" onClick={closeMenu} aria-label="Close navigation menu">
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>

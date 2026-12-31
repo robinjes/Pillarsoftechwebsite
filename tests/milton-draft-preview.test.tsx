@@ -13,6 +13,7 @@ import { miltonDriveDraft, miltonDrafts, miltonWorkshopDraft } from '@/app/draft
 import {
   FULTON_ROOM_DISCLAIMER,
   miltonDriveRecord,
+  miltonEventRecords,
   miltonWorkshopRecord,
 } from '@/data/milton-events'
 import { eventRecordSchema } from '@/lib/content-contracts'
@@ -35,9 +36,9 @@ const internalCopy = /\b(?:private draft|draft preview|review note|not published
 const workshopRegistrationUrl = 'https://luma.com/event/evt-5QW05CUQZuS4dA2'
 describe('Milton public event records', () => {
   it('publishes both events for Georgia through the public event mapper', () => {
-    for (const record of [miltonWorkshopRecord, miltonDriveRecord]) {
+    for (const record of miltonEventRecords) {
       expect(eventRecordSchema.safeParse(record).success).toBe(true)
-      expect(record.status).toBe('upcoming')
+      expect(record.status).toBe('completed')
       expect(record.publicationState).toBe('published')
       expect(record.branch).toBe('ga')
       expect(getPublicEventSnapshot().find((event) => event.id === record.id)).toEqual(toPublicEvent(record))

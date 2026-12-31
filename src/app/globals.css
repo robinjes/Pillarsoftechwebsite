@@ -1291,6 +1291,14 @@
     background: rgba(247, 243, 235, 0.85);
   }
 
+  .branch-card--georgia a {
+    border: 1px solid var(--navy-950);
+  }
+
+  .branch-card--georgia a:hover {
+    background: var(--sky);
+  }
+
   .finance-section {
     color: var(--ink);
     background: var(--cream);
@@ -1364,8 +1372,7 @@
     padding-bottom: 3.625rem;
   }
 
-  .footer-brand img {
-    width: 260px;
+  .footer-grid .footer-brand > a {
     margin-bottom: 1.125rem;
   }
 

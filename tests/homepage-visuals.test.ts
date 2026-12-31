@@ -42,21 +42,14 @@ describe('family homepage visual content', () => {
     expect(impact).not.toContain('View Source')
   })
 
-  it('keeps Georgia informational and non-linking while California remains actionable', () => {
+  it('links California and Georgia to public event information', () => {
     const branches = readSource('components/site/BranchesSection.tsx')
-    expect(branches).toContain('Current and exploring')
     expect(branches).toContain('See where Pillars of Tech is active.')
-    expect(branches).toContain('California is our current public chapter.')
-    expect(branches).toContain('Georgia is an unpublished possibility pending approval')
-    expect(branches).not.toContain('near you')
-    expect(branches).not.toContain('everywhere')
-    expect(branches).toContain('data-branch="ga"')
-    expect(branches).toContain('Exploratory — not yet published')
-    expect(branches).toContain('No public chapter yet')
     expect(branches).toContain('href="/events"')
     const georgiaCard = branches.slice(branches.indexOf('branch-card--georgia'))
-    expect(georgiaCard).not.toMatch(/<a\b|<Link\b/)
-    expect(georgiaCard).not.toMatch(/launch/i)
+    expect(georgiaCard).toContain('href="/georgia"')
+    expect(georgiaCard).toContain('See Georgia Events')
+    expect(georgiaCard).not.toContain('No public chapter yet')
   })
 
   it('removes the scroll-controlled rover and global atmosphere from public layout', () => {

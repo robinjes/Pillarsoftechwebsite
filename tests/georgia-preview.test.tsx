@@ -16,7 +16,9 @@ vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('not-found
 
 import GeorgiaDesignPreviewPage, { metadata } from '@/app/(admin-protected)/admin/branches/georgia-preview/page'
 import GeorgiaBranchPage, { generateMetadata } from '@/app/ga/page'
+import GeorgiaPage from '@/app/georgia/page'
 import sitemap from '@/app/sitemap'
+import { getPublicEventSnapshot } from '@/lib/event-snapshot'
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -81,10 +83,30 @@ describe('public Georgia gate alongside the private preview', () => {
 
   it('includes neither the unpublished branch nor the private preview in the sitemap', async () => {
     const entries = await sitemap()
-    expect(entries.length).toBeGreaterThan(0)
+    expect(entries.some((entry) => new URL(entry.url).pathname === '/georgia')).toBe(true)
     for (const entry of entries) {
       expect(new URL(entry.url).pathname).not.toBe('/ga')
       expect(new URL(entry.url).pathname).not.toMatch(/^\/admin/)
     }
+  })
+})
+
+describe('public Georgia events page', () => {
+  it('shows both published Milton recaps and all five workshop photos', async () => {
+    mocks.listPublicEvents.mockResolvedValue(getPublicEventSnapshot().filter((event) => event.branch === 'ga'))
+    render(await GeorgiaPage())
+
+    expect(mocks.listPublicEvents).toHaveBeenCalledWith('ga')
+    expect(mocks.getPublicBranchDocument).not.toHaveBeenCalled()
+    expect(screen.getByRole('heading', { name: 'Pillars of Tech Georgia', level: 1 })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Events', level: 2 })).toBeInTheDocument()
+    const workshop = screen.getByRole('heading', { name: 'Christmas Maker Kit Workshop' }).closest('article')!
+    expect(within(workshop).getAllByRole('img')).toHaveLength(5)
+    expect(within(workshop).getByRole('img', { name: /families seen from behind/i })).toHaveAttribute('src', expect.stringContaining('workshop-01.webp'))
+    expect(screen.getByRole('img', { name: /collection box/i })).toHaveAttribute('src', '/images/events/milton/stem-kit-drive.svg')
+    expect(screen.getByText('Monday, Dec. 21, 2026')).toBeInTheDocument()
+    expect(screen.getByText('Dec. 21–23, 2026')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Read the recap: Christmas Maker Kit Workshop' })).toHaveAttribute('href', '/events/milton-christmas-maker-kit-workshop')
+    expect(screen.getByRole('link', { name: 'Read the recap: STEM Toy Drive' })).toHaveAttribute('href', '/events/milton-stem-toy-drive')
   })
 })

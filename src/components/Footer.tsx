@@ -1,8 +1,8 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import BrandMark from '@/components/site/BrandMark'
 
 const exploreLinks = [
   { label: 'For Families', href: '/#families' },
@@ -38,10 +38,8 @@ export default function Footer() {
     <footer className="site-footer public-footer">
       <div className="shell">
         <div className="footer-grid">
-          <div className="footer-brand">
-            <Link href="/" className="focus-ring inline-flex min-h-11" aria-label="Pillars of Tech home">
-              <Image src="/images/home/pillars-logo-white.png" alt="Pillars of Tech" width={260} height={46} sizes="(max-width: 640px) 220px, 260px" />
-            </Link>
+          <div className="footer-brand min-w-0">
+            <BrandMark />
             <p>Helping young people build pathways to progress through technology.</p>
             <div className="mt-5 flex flex-wrap gap-4">
               <a href={financeUrl} target="_blank" rel="noreferrer" className="text-link focus-ring text-[var(--sun)]">

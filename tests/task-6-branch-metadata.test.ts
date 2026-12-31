@@ -233,7 +233,7 @@ describe('Task 6 gated public metadata and discovery', () => {
     expect(unpublished ? toPublicEvent({ ...unpublished, publicationState: 'unpublished' }) : null).toBeNull()
   })
 
-  it('returns no Georgia page or metadata until the validated packet is public', () => {
+  it('gates the full Georgia branch profile on the validated packet', () => {
     const page = read('src/app/ga/page.tsx')
     const sitemap = read('src/app/sitemap.ts')
     expect(page).toContain("getPublicBranchDocument('ga')")

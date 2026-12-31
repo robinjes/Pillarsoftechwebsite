@@ -1,21 +1,21 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-export default function BrandMark({ compact = false }: { compact?: boolean }) {
+export default function BrandMark({ priority = false }: { priority?: boolean }) {
   return (
     <Link
       href="/"
-      className="inline-flex min-h-11 items-center text-warm transition-opacity hover:opacity-85 focus-ring"
+      className="focus-ring inline-flex min-h-11 w-[220px] min-w-0 max-w-full items-center transition-opacity hover:opacity-85 sm:w-[300px]"
       aria-label="Pillars of Tech home"
     >
       <Image
-        src="/images/home/pillars-logo-white.png"
-        alt="Pillars of Tech — Breaking Barriers, Building Innovators"
-        width={compact ? 300 : 280}
-        height={compact ? 54 : 50}
-        sizes={compact ? '(max-width: 640px) 220px, 300px' : '(max-width: 640px) 240px, 280px'}
-        className={compact ? 'h-[39.286px] w-[220px] object-contain sm:h-[53.571px] sm:w-[300px]' : 'h-auto w-auto object-contain'}
-        priority
+        src="/images/home/PoT%20Logo%20With%20Slogan%20White.png"
+        alt=""
+        width={1400}
+        height={250}
+        sizes="(min-width: 640px) 300px, 220px"
+        className="h-auto w-full"
+        priority={priority}
       />
     </Link>
   )

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 
-import { PageShell, SectionHeading, StatusPill } from '@/components/site/FamilyPrimitives'
+import { PageShell, SectionHeading } from '@/components/site/FamilyPrimitives'
 
 export default function BranchesSection() {
   return (
@@ -10,9 +10,7 @@ export default function BranchesSection() {
         <SectionHeading
           className="branches-heading"
           light
-          eyebrow="Current and exploring"
           title="See where Pillars of Tech is active."
-          description="California is our current public chapter. Georgia is an unpublished possibility pending approval; details will appear only after a chapter is approved and ready to share."
           id="branches-heading"
         />
 
@@ -30,11 +28,12 @@ export default function BranchesSection() {
 
           <article className="branch-card branch-card--georgia" data-branch="ga">
             <div>
-              <p className="branch-kicker">Exploratory — not yet published</p>
               <h3 className="family-heading">Georgia</h3>
-              <p className="branch-description">There is no public Georgia chapter or event listing to join yet. Local details will be shared only after they are confirmed.</p>
+              <p className="branch-description">Explore hands-on STEM workshops and community events in Milton, Georgia.</p>
             </div>
-            <StatusPill>No public chapter yet</StatusPill>
+            <Link href="/georgia" className="focus-ring">
+              See Georgia Events <ArrowUpRight aria-hidden="true" className="ml-2 h-4 w-4" />
+            </Link>
           </article>
         </div>
       </PageShell>

@@ -28,7 +28,7 @@ const previewImpactMetrics = [
   {
     key: 'volunteer_hours',
     value: 200,
-    unit: '',
+    unit: '+',
     publicLabel: 'Volunteer hours',
     asOf: '2026-12-23',
     sourceUrl: 'https://www.pillarsoftech.org/',
