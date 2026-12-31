@@ -13,7 +13,6 @@ import { miltonDriveDraft, miltonDrafts, miltonWorkshopDraft } from '@/app/draft
 import {
   FULTON_ROOM_DISCLAIMER,
   miltonDriveRecord,
-  miltonEventRecords,
   miltonWorkshopRecord,
 } from '@/data/milton-events'
 import { eventRecordSchema } from '@/lib/content-contracts'
@@ -35,8 +34,8 @@ afterEach(cleanup)
 const internalCopy = /\b(?:private draft|draft preview|review note|not published|cleared for release)\b/i
 const workshopRegistrationUrl = 'https://luma.com/event/evt-5QW05CUQZuS4dA2'
 describe('Milton public event records', () => {
-  it('publishes both events for Georgia through the public event mapper', () => {
-    for (const record of miltonEventRecords) {
+  it('publishes both finished events for Georgia through the public event mapper', () => {
+    for (const record of [miltonWorkshopRecord, miltonDriveRecord]) {
       expect(eventRecordSchema.safeParse(record).success).toBe(true)
       expect(record.status).toBe('completed')
       expect(record.publicationState).toBe('published')
@@ -56,7 +55,7 @@ describe('Milton public event records', () => {
     expect(miltonWorkshopRecord.participantCapacity).toBe(10)
   })
 
-  it('opens participant registration on Luma for the workshop only', () => {
+  it('keeps the Luma link on the workshop only, with registration closed', () => {
     expect(miltonWorkshopRecord.resources.registrationLink).toBe(workshopRegistrationUrl)
     expect(miltonWorkshopRecord.participantRegistrationState).toBe('closed')
     expect(toPublicEvent(miltonDriveRecord)?.registrationLink).toBeUndefined()
@@ -104,9 +103,7 @@ describe('Milton draft guard', () => {
   })
 
   it('serves the approved artwork from public/', () => {
-    for (const event of [miltonWorkshopRecord, miltonDriveRecord]) {
-      expect(read(`public${event.media.image}`)).toContain('<svg')
-    }
+    expect(read(`public${miltonDriveRecord.media.image}`)).toContain('<svg')
   })
 })
 

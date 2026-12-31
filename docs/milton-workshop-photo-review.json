@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "reviewDate": "2026-12-25",
+  "reviewNote": "No child or parent can be recognized in the published files. Children without a media release are irreversibly blurred where they appear. Do not add photos with recognizable participants until a granted media release has been matched to each person shown. Release forms, names, direct Drive locators, capture times, and GPS values are omitted.",
+  "records": [
+    {
+      "eventId": "milton-christmas-maker-kit-workshop",
+      "sourceFilename": "IMG_2694.jpg",
+      "sourceSha256": "871a4928b6069e276f925fdb9e193444a5c12b863dce30c24ca9607e030177e2",
+      "outputPath": "/images/events/milton/workshop-01.webp",
+      "outputSha256": "dca5a3e070cc760c75d1214d14a7088ace54d582d629a739028c45ac05b734fd",
+      "mappingBasis": "supplied event photo set; capture date matched the event",
+      "location": "Milton Branch Library",
+      "locationSource": "event record; no embedded GPS used",
+      "permissionStatus": "no-recognizable-child-or-parent",
+      "metadataStripped": true,
+      "captureDate": "2026-12-21"
+    },
+    {
+      "eventId": "milton-christmas-maker-kit-workshop",
+      "sourceFilename": "IMG_2706.jpg",
+      "sourceSha256": "ed99f96d5b3d6c74c55865f98744dea9d20c107af4e777b7d0ae87fabc4c0715",
+      "outputPath": "/images/events/milton/workshop-02.webp",
+      "outputSha256": "8db8bd90bb22a954022eacc182ddb9295940abae6e5d8277243046c8cfdc1868",
+      "mappingBasis": "supplied event photo set; capture date matched the event",
+      "location": "Milton Branch Library",
+      "locationSource": "event record; no embedded GPS used",
+      "permissionStatus": "no-recognizable-child-or-parent",
+      "metadataStripped": true,
+      "captureDate": "2026-12-21"
+    },
+    {
+      "eventId": "milton-christmas-maker-kit-workshop",
+      "sourceFilename": "IMG_2721.jpg",
+      "sourceSha256": "d8e260992650eec3f5609149aa40cac3c805a343ac5d82a792f5ae5875a2393a",
+      "outputPath": "/images/events/milton/workshop-03.webp",
+      "outputSha256": "736be3355dcb0d2f6f2d5ea3f9544d512c950afef0dcf8833fc3f884cc82b214",
+      "mappingBasis": "supplied event photo set; capture date matched the event",
+      "location": "Milton Branch Library",
+      "locationSource": "event record; no embedded GPS used",
+      "permissionStatus": "no-recognizable-child-or-parent",
+      "metadataStripped": true,
+      "captureDate": "2026-12-21"
+    },
+    {
+      "eventId": "milton-christmas-maker-kit-workshop",
+      "sourceFilename": "IMG_2702.jpg",
+      "sourceSha256": "80a7b58416b1f6cacd290e7649ca9f1abe5d186535a52672dcf465e9a77cc6a8",
+      "outputPath": "/images/events/milton/workshop-04.webp",
+      "outputSha256": "60a3653aa1117bfaf7179b81d0cf3857bcdd063197f9bfcc636ad5f4a7681f88",
+      "mappingBasis": "supplied event photo set; capture date matched the event",
+      "location": "Milton Branch Library",
+      "locationSource": "event record; no embedded GPS used",
+      "permissionStatus": "children-without-release-blurred",
+      "metadataStripped": true,
+      "captureDate": "2026-12-21"
+    },
+    {
+      "eventId": "milton-christmas-maker-kit-workshop",
+      "sourceFilename": "IMG_2693.jpg",
+      "sourceSha256": "dc1ac4a6003125e3af9ba11f5d3aab9204d2c190ce0d1f28c2a064c23a4c91c6",
+      "outputPath": "/images/events/milton/workshop-05.webp",
+      "outputSha256": "16d6417578cf4dfcd84c1137b7d771b29ee47e733b86befe2a6cb4d2feab964b",
+      "mappingBasis": "supplied event photo set; capture date matched the event",
+      "location": "Milton Branch Library",
+      "locationSource": "event record; no embedded GPS used",
+      "permissionStatus": "children-without-release-blurred",
+      "metadataStripped": true,
+      "captureDate": "2026-12-21"
+    }
+  ]
+}
